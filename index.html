@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ProofPay - AI Invoice Acceptance</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Proof<span>Pay</span>
+        </div>
+
+        <div class="nav-right">
+
+            <div class="status">
+                ● System Online
+            </div>
+
+            <div class="user">
+                PS
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <section class="hero">
+
+        <h1>
+            Check Before You <span>Chase.</span>
+        </h1>
+
+        <p>
+            ProofPay checks your transaction evidence before invoice acceptance,
+            detects mismatches, and prepares a buyer-ready acceptance package.
+        </p>
+
+    </section>
+
+
+
+    <main class="container">
+
+
+        <!-- ================= WORKFLOW ================= -->
+
+        <section class="workflow">
+
+            <h2>ProofPay AI Workflow</h2>
+
+            <div class="steps">
+
+                <div class="step active" id="step1">
+                    <div class="step-circle">1</div>
+                    <p>Upload</p>
+                </div>
+
+                <div class="arrow">→</div>
+
+
+                <div class="step" id="step2">
+                    <div class="step-circle">2</div>
+                    <p>Processing</p>
+                </div>
+
+                <div class="arrow">→</div>
+
+
+                <div class="step" id="step3">
+                    <div class="step-circle">3</div>
+                    <p>OCR</p>
+                </div>
+
+                <div class="arrow">→</div>
+
+
+                <div class="step" id="step4">
+                    <div class="step-circle">4</div>
+                    <p>AI Extraction</p>
+                </div>
+
+                <div class="arrow">→</div>
+
+
+                <div class="step" id="step5">
+                    <div class="step-circle">5</div>
+                    <p>Reconcile</p>
+                </div>
+
+                <div class="arrow">→</div>
+
+
+                <div class="step" id="step6">
+                    <div class="step-circle">6</div>
+                    <p>Risk Check</p>
+                </div>
+
+                <div class="arrow">→</div>
+
+
+                <div class="step" id="step7">
+                    <div class="step-circle">7</div>
+                    <p>Acceptance Pack</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= MAIN GRID ================= -->
+
+        <div class="grid">
+
+
+            <!-- ================= UPLOAD CARD ================= -->
+
+            <div class="card">
+
+                <h2>Evidence Intake</h2>
+
+                <p class="card-subtitle">
+                    Upload the documents required for invoice acceptance.
+                </p>
+
+
+                <label class="upload-box" for="fileInput">
+
+                    <div class="upload-icon">
+                        📄
+                    </div>
+
+                    <h3>
+                        Upload Documents
+                    </h3>
+
+                    <p>
+                        PO • Invoice • Delivery Challan • GRN
+                    </p>
+
+                    <input
+                        type="file"
+                        id="fileInput"
+                        multiple
+                        accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.xlsx"
+                    >
+
+                </label>
+
+
+                <!-- FILE LIST -->
+
+                <div class="file-list" id="fileList">
+
+                    <div class="file">
+
+                        <div class="file-name">
+                            📄 Purchase_Order.pdf
+                        </div>
+
+                        <span class="check">
+                            ✓
+                        </span>
+
+                    </div>
+
+
+                    <div class="file">
+
+                        <div class="file-name">
+                            📄 Invoice.pdf
+                        </div>
+
+                        <span class="check">
+                            ✓
+                        </span>
+
+                    </div>
+
+
+                    <div class="file">
+
+                        <div class="file-name">
+                            📄 Delivery_Challan.pdf
+                        </div>
+
+                        <span class="check">
+                            ✓
+                        </span>
+
+                    </div>
+
+
+                    <div class="file">
+
+                        <div class="file-name">
+                            📄 GRN.pdf
+                        </div>
+
+                        <span class="check">
+                            ✓
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ANALYZE BUTTON -->
+
+                <button
+                    class="btn primary"
+                    onclick="startAnalysis()"
+                >
+                    Analyze Evidence
+                </button>
+
+            </div>
+
+
+            <!-- ================= ANALYSIS CARD ================= -->
+
+            <div class="card">
+
+                <div class="analysis-header">
+
+                    <div>
+
+                        <h2>
+                            Reconciliation Engine
+                        </h2>
+
+                        <p class="card-subtitle">
+                            Cross-checking transaction evidence
+                        </p>
+
+                    </div>
+
+
+                    <div
+                        class="processing"
+                        id="processingText"
+                    >
+                        Ready
+                    </div>
+
+                </div>
+
+
+                <!-- ANALYSIS BOX -->
+
+                <div id="analysisBox">
+
+
+                    <!-- RESULTS -->
+
+                    <div class="result">
+
+
+                        <div class="result-item">
+
+                            <small>
+                                PO Quantity
+                            </small>
+
+                            <strong id="poQty">
+                                100
+                            </strong>
+
+                            <small>
+                                units
+                            </small>
+
+                        </div>
+
+
+                        <div class="result-item">
+
+                            <small>
+                                Delivered
+                            </small>
+
+                            <strong id="deliveredQty">
+                                100
+                            </strong>
+
+                            <small>
+                                units
+                            </small>
+
+                        </div>
+
+
+                        <div class="result-item">
+
+                            <small>
+                                Accepted
+                            </small>
+
+                            <strong id="acceptedQty">
+                                80
+                            </strong>
+
+                            <small>
+                                units
+                            </small>
+
+                        </div>
+
+
+                        <div class="result-item">
+
+                            <small>
+                                Invoiced
+                            </small>
+
+                            <strong id="invoiceQty">
+                                100
+                            </strong>
+
+                            <small>
+                                units
+                            </small>
+
+                        </div>
+
+
+                        <div class="result-item">
+
+                            <small>
+                                Invoice Amount
+                            </small>
+
+                            <strong>
+                                ₹1,18,000
+                            </strong>
+
+                        </div>
+
+
+                        <div class="result-item">
+
+                            <small>
+                                Status
+                            </small>
+
+                            <strong
+                                id="statusText"
+                                style="color:#d94820;"
+                            >
+                                REVIEW
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ================= MISMATCH ================= -->
+
+                    <div class="mismatch">
+
+                        <h3>
+                            ⚠ Mismatch Detected
+                        </h3>
+
+                        <p>
+                            Invoice quantity is 100 units,
+                            but the GRN confirms only 80 accepted units.
+                            Evidence for 20 units is unresolved.
+                        </p>
+
+                    </div>
+
+
+                    <!-- ================= ACCEPTANCE PACK ================= -->
+
+                    <div
+                        class="pack"
+                        id="acceptancePack"
+                    >
+
+                        <h3>
+                            ✓ Acceptance Pack Ready
+                        </h3>
+
+
+                        <div class="pack-item">
+                            ✓ PO matched — 100 units
+                        </div>
+
+                        <div class="pack-item">
+                            ✓ Delivery matched — 100 units
+                        </div>
+
+                        <div class="pack-item">
+                            ⚠ GRN mismatch — 80 accepted
+                        </div>
+
+                        <div class="pack-item">
+                            ✓ Invoice verified — 100 units
+                        </div>
+
+                        <div class="pack-item">
+                            ⚠ 20 units require clarification
+                        </div>
+
+                    </div>
+
+
+                    <!-- GENERATE PACK -->
+
+                    <button
+                        class="btn secondary"
+                        id="packButton"
+                        onclick="generatePack()"
+                    >
+                        Generate Acceptance Pack
+                    </button>
+
+
+                    <!-- APPROVAL -->
+
+                    <button
+                        class="btn success"
+                        id="approveButton"
+                        onclick="openApproval()"
+                        style="display:none;"
+                    >
+                        Human Approval → Clarification
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= APPROVAL MODAL ================= -->
+
+    <div
+        class="modal"
+        id="approvalModal"
+    >
+
+        <div class="modal-content">
+
+
+            <span
+                class="close"
+                onclick="closeApproval()"
+            >
+                ×
+            </span>
+
+
+            <h2>
+                Human Approval
+            </h2>
+
+
+            <p
+                style="color:#6b7280; margin-bottom:15px;"
+            >
+                Review the clarification before sending it to the buyer.
+            </p>
+
+
+            <textarea id="message">
+
+Please confirm the acceptance status of 20 units against the purchase order.
+
+The delivery record shows 100 units delivered, while the GRN reflects only 80 units accepted.
+
+Kindly provide or confirm the acceptance evidence for the remaining 20 units.
+
+            </textarea>
+
+
+            <button
+                class="btn success"
+                onclick="approveMessage()"
+            >
+                ✓ Approve & Send Clarification
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>
